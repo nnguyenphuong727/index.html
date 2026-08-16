@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hành Trình Tiếng Anh Của Maile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF3E3;
+    --card:#FFFDF7;
+    --ink:#24321F;
+    --ink-soft:#5B6B4F;
+    --green:#2F5233;
+    --green-2:#6B8F5A;
+    --ochre:#C1652F;
+    --gold:#E8AE49;
+    --line:#D8CBA8;
+    --red-earth:#B5502E;
+    --shadow: 0 10px 30px -12px rgba(47,82,51,0.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 8% 8%, rgba(232,174,73,0.18), transparent 40%),
+      radial-gradient(circle at 92% 15%, rgba(107,143,90,0.18), transparent 45%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Be Vietnam Pro', sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces', serif;}
+  .mono{font-family:'JetBrains Mono', monospace; letter-spacing:0.03em;}
+  #app{max-width:920px; margin:0 auto; padding:20px 16px 60px;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 4px 18px;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-badge{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--green); display:flex; align-items:center; justify-content:center;
+    font-size:18px; box-shadow:var(--shadow);
+  }
+  .brand-text{font-size:13px; color:var(--ink-soft); line-height:1.2;}
+  .brand-text b{color:var(--ink); font-family:'Fraunces',serif; font-size:15px; display:block;}
+  .progress-pill{
+    background:var(--card); border:1px solid var(--line); border-radius:999px;
+    padding:7px 14px; font-size:13px; font-weight:600; color:var(--green);
+    display:flex; align-items:center; gap:6px; box-shadow:var(--shadow);
+  }
+
+  /* ---------- Hero / Home ---------- */
+  .hero{
+    background:linear-gradient(160deg, var(--green) 0%, #24401F 100%);
+    border-radius:28px; padding:38px 28px 34px; color:#FBF3E3; position:relative; overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .hero::after{
+    content:""; position:absolute; right:-40px; bottom:-60px; width:220px; height:220px;
+    background:radial-gradient(circle, rgba(232,174,73,0.35), transparent 70%);
+  }
+  .eyebrow{
+    text-transform:uppercase; font-size:12px; letter-spacing:0.14em; color:var(--gold);
+    font-weight:600; margin-bottom:10px;
+  }
+  .hero h1{font-size:clamp(28px,5vw,40px); margin:0 0 10px; line-height:1.15; font-weight:700;}
+  .hero p{font-size:15.5px; color:#E7E3D3; max-width:480px; line-height:1.6; margin:0 0 22px;}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    border:none; border-radius:14px; padding:13px 22px; font-size:15px; font-weight:700;
+    cursor:pointer; font-family:'Be Vietnam Pro',sans-serif; transition:transform .15s ease, filter .15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--gold); color:#2A2110; box-shadow:0 8px 18px -6px rgba(232,174,73,0.55);}
+  .btn-primary:hover{filter:brightness(1.05);}
+  .btn-ghost{background:rgba(255,255,255,0.12); color:#FBF3E3; border:1px solid rgba(255,255,255,0.35);}
+  .btn-ghost:hover{background:rgba(255,255,255,0.2);}
+  .mascot{position:absolute; right:22px; top:18px; font-size:52px; opacity:0.9;}
+
+  .stat-row{display:flex; gap:14px; margin-top:26px; flex-wrap:wrap;}
+  .stat-card{
+    background:var(--card); border-radius:16px; padding:16px 18px; flex:1; min-width:130px;
+    box-shadow:var(--shadow); border:1px solid var(--line);
+  }
+  .stat-num{font-family:'Fraunces',serif; font-size:26px; color:var(--green); font-weight:700;}
+  .stat-label{font-size:12.5px; color:var(--ink-soft); margin-top:2px;}
+
+  /* ---------- Journey map ---------- */
+  .section-title{display:flex; align-items:baseline; justify-content:space-between; margin:34px 0 14px;}
+  .section-title h2{font-size:22px; margin:0; color:var(--green);}
+  .section-title span{font-size:13px; color:var(--ink-soft);}
+
+  .stage{margin-bottom:26px;}
+  .stage-head{
+    display:flex; align-items:center; gap:10px; margin-bottom:12px;
+  }
+  .stage-num{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--card);
+    background:var(--ochre); border-radius:8px; padding:4px 9px; font-weight:600;
+  }
+  .stage-title{font-weight:700; font-size:15.5px; color:var(--ink);}
+  .stage-title small{display:block; font-weight:400; color:var(--ink-soft); font-size:12.5px;}
+
+  .trail{position:relative; padding:6px 2px 2px;}
+  .trail::before{
+    content:""; position:absolute; left:0; right:0; top:34px; height:2px;
+    background-image:linear-gradient(to right, var(--line) 60%, transparent 0%);
+    background-size:12px 2px; background-repeat:repeat-x;
+    z-index:0;
+  }
+  .trail-row{display:flex; gap:12px; overflow-x:auto; padding-bottom:6px; position:relative; z-index:1;}
+  .day-node{
+    flex:0 0 auto; width:104px; background:var(--card); border:1.5px solid var(--line); border-radius:16px;
+    padding:12px 10px 10px; text-align:center; cursor:pointer; box-shadow:var(--shadow);
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .day-node:hover{transform:translateY(-3px); border-color:var(--green-2);}
+  .day-node.done{border-color:var(--green); background:#F1F6EC;}
+  .day-node .circ{
+    width:36px; height:36px; border-radius:50%; margin:0 auto 8px; display:flex; align-items:center; justify-content:center;
+    background:var(--bg); border:1.5px solid var(--line); font-family:'JetBrains Mono',monospace; font-weight:600; font-size:14px; color:var(--ink-soft);
+  }
+  .day-node.done .circ{background:var(--green); border-color:var(--green); color:#fff;}
+  .day-node .dtitle{font-size:11.5px; line-height:1.3; color:var(--ink); font-weight:600; min-height:28px;}
+  .day-node .dscore{font-size:10.5px; color:var(--ochre); margin-top:4px; font-weight:600;}
+
+  /* ---------- Day detail screen ---------- */
+  .backbtn{
+    background:none; border:none; color:var(--green); font-weight:700; font-size:14px; cursor:pointer;
+    display:flex; align-items:center; gap:6px; padding:6px 0; margin-bottom:10px;
+  }
+  .day-header{
+    background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px 22px; box-shadow:var(--shadow);
+    margin-bottom:18px;
+  }
+  .day-header .k{font-size:12px; color:var(--ochre); font-weight:700; text-transform:uppercase; letter-spacing:0.08em;}
+  .day-header h2{margin:6px 0 4px; font-size:23px; color:var(--green);}
+  .day-header .sub{color:var(--ink-soft); font-size:13.5px;}
+
+  .tabs{display:flex; gap:8px; margin-bottom:16px;}
+  .tab{
+    flex:1; text-align:center; padding:11px; border-radius:12px; background:var(--card); border:1px solid var(--line);
+    font-weight:700; font-size:14px; color:var(--ink-soft); cursor:pointer;
+  }
+  .tab.active{background:var(--green); color:#fff; border-color:var(--green);}
+
+  /* Flashcards */
+  .cardgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:14px;}
+  .flash{
+    background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; cursor:pointer;
+    box-shadow:var(--shadow); min-height:150px; display:flex; flex-direction:column; justify-content:center; position:relative;
+  }
+  .flash .num{position:absolute; top:12px; right:14px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--line); font-weight:600;}
+  .flash .en{font-family:'Fraunces',serif; font-size:20px; color:var(--green); font-weight:600; margin-bottom:4px;}
+  .flash .vn{font-size:15px; color:var(--ochre); font-weight:700;}
+  .flash .ex{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); font-size:12.5px; color:var(--ink-soft); line-height:1.5; display:none;}
+  .flash.flipped .ex{display:block;}
+  .flash .speak{
+    position:absolute; bottom:12px; right:14px; background:none; border:none; font-size:17px; cursor:pointer; opacity:0.75;
+  }
+  .flash .hint{font-size:10.5px; color:var(--line); margin-top:8px;}
+
+  /* Quiz */
+  .quiz-box{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px; text-align:center; box-shadow:var(--shadow);}
+  .quiz-progress{font-size:12.5px; color:var(--ink-soft); margin-bottom:10px; font-family:'JetBrains Mono',monospace;}
+  .quiz-q{font-family:'Fraunces',serif; font-size:22px; color:var(--green); margin:6px 0 4px;}
+  .quiz-sub{font-size:13px; color:var(--ink-soft); margin-bottom:20px;}
+  .quiz-opts{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .qopt{
+    padding:14px 10px; border-radius:12px; border:1.5px solid var(--line); background:var(--bg); cursor:pointer;
+    font-weight:600; font-size:14.5px; color:var(--ink); transition:all .15s ease;
+  }
+  .qopt:hover{border-color:var(--green-2);}
+  .qopt.correct{background:#DCEEDA; border-color:var(--green); color:var(--green);}
+  .qopt.wrong{background:#F6DCD3; border-color:var(--red-earth); color:var(--red-earth);}
+  .quiz-result{text-align:center; padding:20px;}
+  .quiz-result .big{font-family:'Fraunces',serif; font-size:42px; color:var(--green); font-weight:700;}
+  @media(max-width:480px){.quiz-opts{grid-template-columns:1fr;}}
+
+  .footnote{text-align:center; color:var(--ink-soft); font-size:12px; margin-top:40px; line-height:1.7;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   DATA — 30 ngày, mỗi ngày 10 từ vựng: [EN, VN, ex_EN, ex_VN]
+   ========================================================= */
+const DAYS = [
+{n:1,en:"Basic Greetings",vi:"Chào hỏi cơ bản",icon:"👋",words:[
+["Hello","Xin chào","Hello! How are you today?","Xin chào! Hôm nay bạn khỏe không?"],
+["Good morning","Chào buổi sáng","Good morning! Did you sleep well?","Chào buổi sáng! Bạn ngủ ngon không?"],
+["Good afternoon","Chào buổi chiều","Good afternoon, nice to see you.","Chào buổi chiều, rất vui được gặp bạn."],
+["Good evening","Chào buổi tối","Good evening, welcome home.","Chào buổi tối, chào mừng bạn về nhà."],
+["How are you?","Bạn khỏe không?","Hi Mai, how are you?","Chào Mai, bạn khỏe không?"],
+["I'm fine, thank you","Tôi khỏe, cảm ơn","I'm fine, thank you. And you?","Tôi khỏe, cảm ơn. Còn bạn thì sao?"],
+["Nice to meet you","Rất vui được gặp bạn","Nice to meet you, I'm Maile.","Rất vui được gặp bạn, tôi là Maile."],
+["Goodbye","Tạm biệt","Goodbye, see you tomorrow.","Tạm biệt, hẹn gặp lại ngày mai."],
+["See you later","Hẹn gặp lại","I have to go now, see you later!","Tôi phải đi rồi, hẹn gặp lại!"],
+["Excuse me","Xin lỗi (để xin phép)","Excuse me, where is the bathroom?","Xin lỗi, nhà vệ sinh ở đâu?"]
+]},
+{n:2,en:"Introducing Yourself",vi:"Giới thiệu bản thân",icon:"🙋",words:[
+["My name is...","Tên tôi là...","Hello, my name is Maile.","Xin chào, tên tôi là Maile."],
+["I am from Vietnam","Tôi đến từ Việt Nam","I am from Vietnam.","Tôi đến từ Việt Nam."],
+["I live in...","Tôi sống ở...","I live in Sydney now.","Bây giờ tôi sống ở Sydney."],
+["I am ... years old","Tôi ... tuổi","I am fifty years old.","Tôi năm mươi tuổi."],
+["I speak a little English","Tôi nói được một chút tiếng Anh","Sorry, I speak a little English.","Xin lỗi, tôi nói được một chút tiếng Anh."],
+["What is your name?","Tên bạn là gì?","Hi, what is your name?","Chào bạn, tên bạn là gì?"],
+["Where are you from?","Bạn đến từ đâu?","Where are you from originally?","Bạn vốn đến từ đâu?"],
+["This is my husband/wife","Đây là chồng/vợ tôi","This is my husband, Nam.","Đây là chồng tôi, Nam."],
+["I have two children","Tôi có hai con","I have two children, a boy and a girl.","Tôi có hai con, một trai một gái."],
+["Can you speak slowly, please?","Bạn có thể nói chậm lại được không?","Sorry, can you speak slowly, please?","Xin lỗi, bạn có thể nói chậm lại được không?"]
+]},
+{n:3,en:"At the Airport",vi:"Tại sân bay",icon:"✈️",words:[
+["Passport","Hộ chiếu","Please show me your passport.","Vui lòng cho tôi xem hộ chiếu của bạn."],
+["Boarding pass","Thẻ lên máy bay","Please have your boarding pass ready.","Vui lòng chuẩn bị sẵn thẻ lên máy bay."],
+["Baggage claim","Nơi nhận hành lý","Your bag is at baggage claim 3.","Hành lý của bạn ở khu nhận hành lý số 3."],
+["Customs","Hải quan","We need to go through customs.","Chúng ta cần đi qua hải quan."],
+["Immigration","Nhập cư","Please queue for immigration here.","Vui lòng xếp hàng ở khu nhập cư tại đây."],
+["Departure","Khởi hành","The departure gate is number 12.","Cổng khởi hành là số 12."],
+["Arrival","Đến nơi","The arrival hall is downstairs.","Sảnh đến ở tầng dưới."],
+["Gate","Cổng (lên máy bay)","Your gate closes in 20 minutes.","Cổng lên máy bay của bạn đóng trong 20 phút nữa."],
+["Luggage","Hành lý","Is this your luggage?","Đây có phải hành lý của bạn không?"],
+["Security check","Kiểm tra an ninh","Please put your bag through security check.","Vui lòng cho túi qua kiểm tra an ninh."]
+]},
+{n:4,en:"Public Transport",vi:"Phương tiện công cộng",icon:"🚌",words:[
+["Bus stop","Trạm xe buýt","The bus stop is just over there.","Trạm xe buýt ở ngay đằng kia."],
+["Train station","Ga tàu","How far is the train station?","Ga tàu cách đây bao xa?"],
+["Ticket","Vé","Where can I buy a ticket?","Tôi có thể mua vé ở đâu?"],
+["Transport card","Thẻ đi xe (Opal/Myki...)","You need to tap your transport card on.","Bạn cần quẹt thẻ đi xe khi lên."],
+["Platform","Sân ga","The train leaves from platform 2.","Tàu khởi hành từ sân ga số 2."],
+["Timetable","Bảng giờ chạy xe","Can I see the bus timetable?","Tôi có thể xem bảng giờ xe buýt không?"],
+["One-way ticket","Vé một chiều","One one-way ticket to the city, please.","Cho tôi một vé một chiều vào trung tâm."],
+["Return ticket","Vé khứ hồi","A return ticket is cheaper.","Vé khứ hồi thì rẻ hơn."],
+["Next stop","Trạm kế tiếp","The next stop is the hospital.","Trạm kế tiếp là bệnh viện."],
+["Get off","Xuống xe","I need to get off at the next stop.","Tôi cần xuống xe ở trạm kế tiếp."]
+]},
+{n:5,en:"Asking for Directions",vi:"Hỏi đường",icon:"🧭",words:[
+["Turn left","Rẽ trái","Turn left at the traffic light.","Rẽ trái tại đèn giao thông."],
+["Turn right","Rẽ phải","Turn right after the bank.","Rẽ phải sau khi qua ngân hàng."],
+["Go straight","Đi thẳng","Go straight for two blocks.","Đi thẳng qua hai dãy nhà."],
+["Near","Gần","The shop is near my house.","Cửa hàng gần nhà tôi."],
+["Far","Xa","Is it far from here?","Nó có xa đây không?"],
+["Traffic light","Đèn giao thông","Wait for the traffic light to turn green.","Chờ đèn giao thông chuyển xanh."],
+["Corner","Góc đường","It's on the corner of the street.","Nó ở góc đường."],
+["Street","Con đường/phố","What street do you live on?","Bạn sống ở đường nào?"],
+["Excuse me, how do I get to...?","Xin lỗi, làm sao để đến...?","Excuse me, how do I get to the station?","Xin lỗi, làm sao để đến nhà ga?"],
+["It's just around the corner","Nó ngay góc đường thôi","Don't worry, it's just around the corner.","Đừng lo, nó ngay góc đường thôi."]
+]},
+{n:6,en:"Supermarket Shopping",vi:"Siêu thị – Mua sắm",icon:"🛒",words:[
+["Trolley","Xe đẩy","Can I get a trolley, please?","Cho tôi mượn một xe đẩy được không?"],
+["Cashier","Thu ngân","Please pay at the cashier.","Vui lòng thanh toán tại quầy thu ngân."],
+["Receipt","Hóa đơn","Keep your receipt just in case.","Giữ hóa đơn phòng khi cần."],
+["Fresh vegetables","Rau củ tươi","These vegetables look very fresh.","Rau củ này trông rất tươi."],
+["On special","Đang giảm giá","This bread is on special today.","Bánh mì này đang giảm giá hôm nay."],
+["Discount","Giảm giá","Is there any discount for this?","Cái này có giảm giá không?"],
+["Aisle","Lối đi (trong siêu thị)","The milk is in aisle five.","Sữa ở lối đi số năm."],
+["Checkout","Quầy thanh toán","The self-checkout is over there.","Quầy tự thanh toán ở đằng kia."],
+["Do you have...?","Bạn có ... không?","Excuse me, do you have fish sauce?","Xin lỗi, bạn có nước mắm không?"],
+["How much is this?","Cái này giá bao nhiêu?","Excuse me, how much is this?","Xin lỗi, cái này giá bao nhiêu?"]
+]},
+{n:7,en:"At a Restaurant",vi:"Nhà hàng – Gọi món",icon:"🍽️",words:[
+["Menu","Thực đơn","Can I have the menu, please?","Cho tôi xin thực đơn được không?"],
+["Order","Gọi món","Are you ready to order?","Bạn đã sẵn sàng gọi món chưa?"],
+["Waiter/Waitress","Người phục vụ","Call the waiter when you're ready.","Gọi người phục vụ khi bạn sẵn sàng."],
+["Bill","Hóa đơn thanh toán","Can we have the bill, please?","Cho chúng tôi xin hóa đơn được không?"],
+["Table for two, please","Cho tôi bàn hai người","Hi, table for two, please.","Chào, cho tôi bàn hai người."],
+["I'd like...","Tôi muốn...","I'd like the chicken, please.","Tôi muốn món gà, làm ơn."],
+["Water, please","Cho tôi xin nước","Can I have some water, please?","Cho tôi xin ít nước được không?"],
+["Tip","Tiền boa","Tipping is not required in Australia.","Tiền boa không bắt buộc ở Úc."],
+["Takeaway","Mang đi","Is this for here or takeaway?","Bạn dùng tại chỗ hay mang đi?"],
+["Delicious","Ngon","This soup is really delicious.","Món súp này thật sự rất ngon."]
+]},
+{n:8,en:"Numbers & Money",vi:"Số đếm & tiền bạc",icon:"💵",words:[
+["Dollar","Đô la","This costs five dollars.","Cái này giá năm đô la."],
+["Cent","Xu","It's ninety-nine cents.","Nó giá chín mươi chín xu."],
+["Cash","Tiền mặt","Do you accept cash?","Bạn có nhận tiền mặt không?"],
+["Card","Thẻ thanh toán","I'll pay by card.","Tôi sẽ trả bằng thẻ."],
+["Change","Tiền thối lại","Here is your change.","Đây là tiền thối lại của bạn."],
+["Price","Giá","What is the price of this?","Giá của cái này là bao nhiêu?"],
+["Expensive","Đắt","This shop is quite expensive.","Cửa hàng này khá đắt."],
+["Cheap","Rẻ","The vegetables here are cheap.","Rau ở đây rẻ."],
+["How much does it cost?","Cái này bao nhiêu tiền?","Excuse me, how much does it cost?","Xin lỗi, cái này bao nhiêu tiền?"],
+["Can I pay by card?","Tôi có thể trả bằng thẻ không?","Can I pay by card here?","Ở đây tôi có thể trả bằng thẻ không?"]
+]},
+{n:9,en:"Time & Dates",vi:"Thời gian & ngày tháng",icon:"⏰",words:[
+["Today","Hôm nay","I'm busy today.","Hôm nay tôi bận."],
+["Tomorrow","Ngày mai","See you tomorrow.","Hẹn gặp lại ngày mai."],
+["Yesterday","Hôm qua","I went shopping yesterday.","Hôm qua tôi đi mua sắm."],
+["Week","Tuần","I have an appointment next week.","Tôi có cuộc hẹn vào tuần tới."],
+["Month","Tháng","We arrived in Australia last month.","Chúng tôi đến Úc tháng trước."],
+["Appointment","Cuộc hẹn","I have a doctor's appointment.","Tôi có một cuộc hẹn với bác sĩ."],
+["What time is it?","Mấy giờ rồi?","Excuse me, what time is it?","Xin lỗi, mấy giờ rồi?"],
+["O'clock","Giờ (đúng giờ)","The shop opens at nine o'clock.","Cửa hàng mở lúc chín giờ."],
+["Morning/afternoon/evening","Sáng/chiều/tối","I work in the morning.","Tôi làm việc vào buổi sáng."],
+["I'll be there at...","Tôi sẽ đến lúc...","I'll be there at three o'clock.","Tôi sẽ đến lúc ba giờ."]
+]},
+{n:10,en:"Weather",vi:"Thời tiết",icon:"☀️",words:[
+["Sunny","Nắng","It's sunny today.","Hôm nay trời nắng."],
+["Rainy","Mưa","It's rainy this afternoon.","Chiều nay trời mưa."],
+["Hot","Nóng","It's very hot in summer.","Trời rất nóng vào mùa hè."],
+["Cold","Lạnh","It's cold in winter.","Trời lạnh vào mùa đông."],
+["Windy","Có gió","It's windy near the beach.","Gần biển có nhiều gió."],
+["Cloudy","Nhiều mây","It's cloudy today.","Hôm nay trời nhiều mây."],
+["Forecast","Dự báo thời tiết","Have you checked the forecast?","Bạn đã xem dự báo thời tiết chưa?"],
+["Umbrella","Dù/Ô","Bring an umbrella, it might rain.","Mang theo dù nhé, trời có thể mưa."],
+["It's hot today","Hôm nay trời nóng","It's hot today, drink lots of water.","Hôm nay trời nóng, hãy uống nhiều nước."],
+["Bring a jacket","Mang theo áo khoác","Bring a jacket, it gets cold at night.","Mang theo áo khoác vì tối trời lạnh."]
+]},
+{n:11,en:"Banking",vi:"Ngân hàng",icon:"🏦",words:[
+["Bank account","Tài khoản ngân hàng","I'd like to open a bank account.","Tôi muốn mở một tài khoản ngân hàng."],
+["Savings account","Tài khoản tiết kiệm","This is a savings account.","Đây là tài khoản tiết kiệm."],
+["Deposit","Gửi tiền / nạp tiền","I need to deposit some money.","Tôi cần gửi một ít tiền vào tài khoản."],
+["Withdraw","Rút tiền","I want to withdraw some cash.","Tôi muốn rút một ít tiền mặt."],
+["ATM","Máy rút tiền tự động","There is an ATM near the shop.","Có một máy ATM gần cửa hàng."],
+["PIN number","Mã PIN","Please enter your PIN number.","Vui lòng nhập mã PIN của bạn."],
+["Balance","Số dư","Can I check my balance?","Tôi có thể kiểm tra số dư không?"],
+["Transfer money","Chuyển tiền","I need to transfer money to Vietnam.","Tôi cần chuyển tiền về Việt Nam."],
+["I'd like to open an account","Tôi muốn mở tài khoản","Hi, I'd like to open an account, please.","Chào, tôi muốn mở một tài khoản."],
+["Interest rate","Lãi suất","What is the interest rate here?","Lãi suất ở đây là bao nhiêu?"]
+]},
+{n:12,en:"Post Office",vi:"Bưu điện & bưu kiện",icon:"📦",words:[
+["Post office","Bưu điện","Where is the nearest post office?","Bưu điện gần nhất ở đâu?"],
+["Package/Parcel","Bưu kiện/Gói hàng","I'd like to send this package.","Tôi muốn gửi bưu kiện này."],
+["Stamp","Tem","I need a stamp for this letter.","Tôi cần một con tem cho lá thư này."],
+["Envelope","Phong bì","Can I have an envelope, please?","Cho tôi xin một phong bì được không?"],
+["Address","Địa chỉ","What is your address?","Địa chỉ của bạn là gì?"],
+["Postcode","Mã bưu điện","What is the postcode here?","Mã bưu điện ở đây là gì?"],
+["Send","Gửi","I want to send this to Vietnam.","Tôi muốn gửi cái này về Việt Nam."],
+["Mailbox","Hộp thư","Please put it in the mailbox.","Vui lòng bỏ vào hộp thư."],
+["I'd like to send this to Vietnam","Tôi muốn gửi cái này về Việt Nam","Hi, I'd like to send this to Vietnam.","Chào, tôi muốn gửi cái này về Việt Nam."],
+["Track my parcel","Theo dõi bưu kiện của tôi","How can I track my parcel?","Tôi có thể theo dõi bưu kiện thế nào?"]
+]},
+{n:13,en:"Phone & Internet",vi:"Điện thoại & Internet",icon:"📱",words:[
+["Phone number","Số điện thoại","Can I have your phone number?","Cho tôi xin số điện thoại của bạn được không?"],
+["SIM card","Thẻ SIM","I need to buy a SIM card.","Tôi cần mua một thẻ SIM."],
+["Wifi","Wifi","Is there free wifi here?","Ở đây có wifi miễn phí không?"],
+["Password","Mật khẩu","What is the wifi password?","Mật khẩu wifi là gì?"],
+["Recharge/top up","Nạp tiền điện thoại","I need to recharge my phone.","Tôi cần nạp tiền cho điện thoại."],
+["Signal","Sóng điện thoại","There's no signal here.","Ở đây không có sóng."],
+["Data plan","Gói dữ liệu","This data plan is good value.","Gói dữ liệu này khá tốt."],
+["Battery","Pin","My phone battery is low.","Pin điện thoại của tôi sắp hết."],
+["Can I get some data recharge?","Tôi có thể nạp thêm data không?","Excuse me, can I get some data recharge?","Xin lỗi, tôi có thể nạp thêm data không?"],
+["My phone is out of battery","Điện thoại tôi hết pin","Sorry, my phone is out of battery.","Xin lỗi, điện thoại tôi hết pin."]
+]},
+{n:14,en:"Renting a House",vi:"Nhà cửa – Thuê nhà",icon:"🏠",words:[
+["Rent","Tiền thuê nhà","The rent is due every week.","Tiền thuê nhà đến hạn mỗi tuần."],
+["Landlord","Chủ nhà","I need to call the landlord.","Tôi cần gọi cho chủ nhà."],
+["Tenant","Người thuê nhà","We are the new tenants.","Chúng tôi là người thuê nhà mới."],
+["Lease/Contract","Hợp đồng thuê nhà","Please sign the lease here.","Vui lòng ký hợp đồng thuê nhà tại đây."],
+["Bond","Tiền đặt cọc","The bond is four weeks' rent.","Tiền đặt cọc bằng bốn tuần tiền thuê."],
+["Inspection","Xem nhà (kiểm tra)","The house inspection is on Saturday.","Buổi xem nhà là vào thứ Bảy."],
+["Bedroom","Phòng ngủ","This house has three bedrooms.","Nhà này có ba phòng ngủ."],
+["Bathroom","Phòng tắm","The bathroom is upstairs.","Phòng tắm ở trên lầu."],
+["Is this house for rent?","Nhà này có cho thuê không?","Excuse me, is this house for rent?","Xin lỗi, nhà này có cho thuê không?"],
+["How much is the rent per week?","Tiền thuê mỗi tuần bao nhiêu?","How much is the rent per week?","Tiền thuê mỗi tuần bao nhiêu?"]
+]},
+{n:15,en:"Furniture & Household",vi:"Đồ nội thất & vật dụng",icon:"🛋️",words:[
+["Fridge","Tủ lạnh","The fridge is empty.","Tủ lạnh trống rỗng."],
+["Washing machine","Máy giặt","The washing machine is broken.","Máy giặt bị hỏng."],
+["Stove","Bếp","Please turn off the stove.","Vui lòng tắt bếp."],
+["Microwave","Lò vi sóng","You can heat it in the microwave.","Bạn có thể hâm nóng nó bằng lò vi sóng."],
+["Sofa/Couch","Ghế sofa","The sofa is very comfortable.","Ghế sofa rất thoải mái."],
+["Bed","Giường","We need a new bed.","Chúng tôi cần một cái giường mới."],
+["Wardrobe","Tủ quần áo","Put your clothes in the wardrobe.","Cất quần áo vào tủ đi."],
+["Vacuum cleaner","Máy hút bụi","Can I borrow the vacuum cleaner?","Tôi có thể mượn máy hút bụi không?"],
+["Air conditioner","Máy lạnh","Can you turn on the air conditioner?","Bạn bật máy lạnh giúp tôi được không?"],
+["Broken","Bị hỏng","This chair is broken.","Cái ghế này bị hỏng."]
+]},
+{n:16,en:"Seeing a Doctor",vi:"Bác sĩ – Khám bệnh",icon:"🩺",words:[
+["Doctor","Bác sĩ","I need to see a doctor.","Tôi cần gặp bác sĩ."],
+["Appointment","Cuộc hẹn khám","I have an appointment at 10am.","Tôi có cuộc hẹn lúc 10 giờ sáng."],
+["Medicare card","Thẻ Medicare","Do you have your Medicare card?","Bạn có mang thẻ Medicare không?"],
+["GP","Bác sĩ đa khoa","I'd like to book a GP appointment.","Tôi muốn đặt hẹn với bác sĩ đa khoa."],
+["Prescription","Đơn thuốc","The doctor gave me a prescription.","Bác sĩ đã cho tôi một đơn thuốc."],
+["I don't feel well","Tôi cảm thấy không khỏe","I don't feel well today.","Hôm nay tôi cảm thấy không khỏe."],
+["I have a headache","Tôi bị đau đầu","I have a headache and a fever.","Tôi bị đau đầu và sốt."],
+["I need to see a doctor","Tôi cần gặp bác sĩ","Excuse me, I need to see a doctor.","Xin lỗi, tôi cần gặp bác sĩ."],
+["Referral","Giấy giới thiệu","You will need a referral to see a specialist.","Bạn cần giấy giới thiệu để khám chuyên khoa."],
+["Emergency","Trường hợp khẩn cấp","This is a medical emergency.","Đây là trường hợp khẩn cấp về y tế."]
+]},
+{n:17,en:"Pharmacy",vi:"Nhà thuốc",icon:"💊",words:[
+["Pharmacy/Chemist","Nhà thuốc","Is there a pharmacy nearby?","Có nhà thuốc nào gần đây không?"],
+["Medicine","Thuốc","I need some medicine for a cold.","Tôi cần thuốc trị cảm."],
+["Painkiller","Thuốc giảm đau","Can I have a painkiller, please?","Cho tôi xin thuốc giảm đau được không?"],
+["Tablet/Pill","Viên thuốc","Take one tablet after meals.","Uống một viên sau bữa ăn."],
+["Dosage","Liều lượng","Please check the dosage carefully.","Vui lòng kiểm tra kỹ liều lượng."],
+["Side effect","Tác dụng phụ","Does this medicine have side effects?","Loại thuốc này có tác dụng phụ không?"],
+["Do you have something for a cold?","Bạn có thuốc gì trị cảm không?","Excuse me, do you have something for a cold?","Xin lỗi, bạn có thuốc gì trị cảm không?"],
+["Take twice a day","Uống hai lần một ngày","Take this twice a day, after food.","Uống cái này hai lần một ngày, sau khi ăn."],
+["Cough syrup","Thuốc ho dạng siro","I'd like some cough syrup, please.","Cho tôi xin thuốc ho dạng siro."],
+["Allergy","Dị ứng","I have an allergy to penicillin.","Tôi bị dị ứng với penicillin."]
+]},
+{n:18,en:"School & Children",vi:"Trường học & con cái",icon:"🎒",words:[
+["Primary school","Trường tiểu học","My daughter goes to primary school.","Con gái tôi học trường tiểu học."],
+["High school","Trường trung học","My son starts high school next year.","Con trai tôi vào trung học năm sau."],
+["Teacher","Giáo viên","The teacher is very kind.","Cô giáo rất tốt bụng."],
+["Enrol/Enrolment","Ghi danh nhập học","I'd like to enrol my child here.","Tôi muốn ghi danh cho con tôi ở đây."],
+["Report card","Học bạ / phiếu điểm","We got the report card today.","Hôm nay chúng tôi nhận học bạ."],
+["Homework","Bài tập về nhà","Do you have any homework today?","Hôm nay con có bài tập về nhà không?"],
+["School holidays","Kỳ nghỉ học","School holidays start next week.","Kỳ nghỉ học bắt đầu tuần sau."],
+["Uniform","Đồng phục","Where can I buy the school uniform?","Tôi có thể mua đồng phục học sinh ở đâu?"],
+["I'd like to enrol my child","Tôi muốn ghi danh cho con tôi","Hi, I'd like to enrol my child in this school.","Chào, tôi muốn ghi danh cho con tôi vào trường này."],
+["Parent-teacher meeting","Họp phụ huynh","There is a parent-teacher meeting on Friday.","Có buổi họp phụ huynh vào thứ Sáu."]
+]},
+{n:19,en:"Centrelink & Welfare",vi:"Centrelink & phúc lợi",icon:"🏛️",words:[
+["Centrelink","Cơ quan phúc lợi xã hội","I need to visit Centrelink.","Tôi cần đến Centrelink."],
+["Payment","Khoản trợ cấp","When will I get my payment?","Khi nào tôi nhận được khoản trợ cấp?"],
+["Benefit","Phúc lợi","Am I eligible for this benefit?","Tôi có đủ điều kiện nhận phúc lợi này không?"],
+["Application","Đơn đăng ký","I need to submit an application.","Tôi cần nộp một đơn đăng ký."],
+["Income","Thu nhập","Please report your income.","Vui lòng khai báo thu nhập của bạn."],
+["Concession card","Thẻ ưu đãi","Do you have a concession card?","Bạn có thẻ ưu đãi không?"],
+["MyGov account","Tài khoản MyGov","You can check it on your MyGov account.","Bạn có thể kiểm tra trên tài khoản MyGov."],
+["Job seeker","Người tìm việc","I am registered as a job seeker.","Tôi đã đăng ký là người tìm việc."],
+["I'd like to apply for...","Tôi muốn xin trợ cấp...","I'd like to apply for a payment.","Tôi muốn xin trợ cấp."],
+["Eligibility","Điều kiện đủ tiêu chuẩn","Let's check your eligibility first.","Hãy kiểm tra điều kiện của bạn trước."]
+]},
+{n:20,en:"Job Hunting",vi:"Tìm việc làm",icon:"💼",words:[
+["Resume/CV","Sơ yếu lý lịch","I need to update my resume.","Tôi cần cập nhật sơ yếu lý lịch."],
+["Job application","Đơn xin việc","I sent a job application yesterday.","Tôi đã gửi đơn xin việc hôm qua."],
+["Vacancy","Vị trí tuyển dụng","Is there a vacancy here?","Ở đây có vị trí tuyển dụng nào không?"],
+["Full-time","Toàn thời gian","I'm looking for full-time work.","Tôi đang tìm việc toàn thời gian."],
+["Part-time","Bán thời gian","This is a part-time position.","Đây là vị trí bán thời gian."],
+["Casual","Làm việc thời vụ","I started as a casual worker.","Tôi bắt đầu làm việc thời vụ."],
+["Wage/Salary","Tiền lương","What is the hourly wage?","Lương theo giờ là bao nhiêu?"],
+["Qualification","Bằng cấp","Do I need a qualification for this job?","Công việc này có cần bằng cấp không?"],
+["I'm looking for a job","Tôi đang tìm việc làm","Hi, I'm looking for a job.","Chào, tôi đang tìm việc làm."],
+["Are you hiring?","Bạn có đang tuyển người không?","Excuse me, are you hiring at the moment?","Xin lỗi, hiện tại bạn có đang tuyển người không?"]
+]},
+{n:21,en:"Job Interview",vi:"Phỏng vấn xin việc",icon:"🗂️",words:[
+["Interview","Phỏng vấn","I have a job interview tomorrow.","Ngày mai tôi có buổi phỏng vấn."],
+["Experience","Kinh nghiệm","Do you have any experience in this field?","Bạn có kinh nghiệm trong lĩnh vực này không?"],
+["Strengths","Điểm mạnh","What are your strengths?","Điểm mạnh của bạn là gì?"],
+["Weaknesses","Điểm yếu","What is your biggest weakness?","Điểm yếu lớn nhất của bạn là gì?"],
+["Availability","Thời gian có thể làm việc","What is your availability?","Bạn có thể làm việc vào thời gian nào?"],
+["Reference","Người giới thiệu","Can you provide a reference?","Bạn có thể cung cấp người giới thiệu không?"],
+["Tell me about yourself","Hãy kể về bản thân bạn","Tell me about yourself, please.","Xin hãy kể về bản thân bạn."],
+["When can you start?","Khi nào bạn có thể bắt đầu?","When can you start working?","Khi nào bạn có thể bắt đầu làm việc?"],
+["Thank you for the opportunity","Cảm ơn vì cơ hội này","Thank you for the opportunity today.","Cảm ơn vì cơ hội hôm nay."],
+["Punctual","Đúng giờ","I am always punctual.","Tôi luôn luôn đúng giờ."]
+]},
+{n:22,en:"At the Workplace",vi:"Tại nơi làm việc",icon:"🏭",words:[
+["Colleague","Đồng nghiệp","My colleague is very friendly.","Đồng nghiệp của tôi rất thân thiện."],
+["Manager/Boss","Quản lý/Sếp","Please ask your manager first.","Hãy hỏi quản lý của bạn trước."],
+["Shift","Ca làm việc","My shift starts at 8am.","Ca làm việc của tôi bắt đầu lúc 8 giờ sáng."],
+["Break time","Giờ nghỉ giải lao","We have a 15-minute break time.","Chúng tôi có 15 phút nghỉ giải lao."],
+["Overtime","Làm thêm giờ","I worked overtime yesterday.","Hôm qua tôi đã làm thêm giờ."],
+["Payslip","Phiếu lương","You will receive a payslip weekly.","Bạn sẽ nhận phiếu lương hàng tuần."],
+["Sick leave","Nghỉ ốm","I need to take sick leave today.","Hôm nay tôi cần nghỉ ốm."],
+["Roster","Lịch làm việc (ca)","Please check the roster for this week.","Vui lòng kiểm tra lịch làm việc tuần này."],
+["Can I take a day off?","Tôi có thể nghỉ một ngày không?","Excuse me, can I take a day off next week?","Xin lỗi, tuần sau tôi có thể nghỉ một ngày không?"],
+["Safety gear","Đồ bảo hộ","Please wear your safety gear.","Vui lòng mặc đồ bảo hộ."]
+]},
+{n:23,en:"Police & Emergency",vi:"Cảnh sát & khẩn cấp",icon:"🚨",words:[
+["Emergency","Trường hợp khẩn cấp","This is an emergency!","Đây là trường hợp khẩn cấp!"],
+["Police station","Đồn cảnh sát","Where is the nearest police station?","Đồn cảnh sát gần nhất ở đâu?"],
+["Call 000","Gọi số 000","In an emergency, call 000.","Trong trường hợp khẩn cấp, hãy gọi số 000."],
+["Accident","Tai nạn","There has been an accident.","Đã có một vụ tai nạn."],
+["Fire","Hỏa hoạn","Call for help, there's a fire!","Gọi giúp đỡ, có hỏa hoạn!"],
+["Ambulance","Xe cứu thương","We need an ambulance now.","Chúng ta cần xe cứu thương ngay."],
+["Help!","Cứu (giúp) tôi với!","Help! Please call the police.","Cứu tôi với! Làm ơn gọi cảnh sát."],
+["I need help","Tôi cần giúp đỡ","Excuse me, I need help.","Xin lỗi, tôi cần giúp đỡ."],
+["Report a theft","Trình báo mất trộm","I'd like to report a theft.","Tôi muốn trình báo bị mất trộm."],
+["Lost","Bị mất/lạc","I am lost, can you help me?","Tôi bị lạc, bạn giúp tôi được không?"]
+]},
+{n:24,en:"Clothes Shopping",vi:"Mua sắm quần áo",icon:"👕",words:[
+["Size","Kích cỡ","What size are you?","Bạn mặc size nào?"],
+["Fitting room","Phòng thử đồ","The fitting room is over there.","Phòng thử đồ ở đằng kia."],
+["Refund","Hoàn tiền","Can I get a refund for this?","Tôi có thể được hoàn tiền cho món này không?"],
+["Exchange","Đổi hàng","I'd like to exchange this shirt.","Tôi muốn đổi chiếc áo này."],
+["Sale","Đợt giảm giá","There's a big sale this weekend.","Cuối tuần này có đợt giảm giá lớn."],
+["Can I try this on?","Tôi có thể thử cái này không?","Excuse me, can I try this on?","Xin lỗi, tôi có thể thử cái này không?"],
+["Do you have a bigger size?","Bạn có size lớn hơn không?","Do you have a bigger size, please?","Bạn có size lớn hơn không, làm ơn?"],
+["Receipt","Hóa đơn","Please keep the receipt for exchanges.","Vui lòng giữ hóa đơn để đổi hàng."],
+["Fit","Vừa vặn","This jacket doesn't fit me well.","Áo khoác này không vừa với tôi."],
+["Jacket/Coat","Áo khoác","I need a warm jacket for winter.","Tôi cần một chiếc áo khoác ấm cho mùa đông."]
+]},
+{n:25,en:"Family Members",vi:"Gia đình",icon:"👨‍👩‍👧‍👦",words:[
+["Husband","Chồng","This is my husband.","Đây là chồng tôi."],
+["Wife","Vợ","This is my wife.","Đây là vợ tôi."],
+["Son","Con trai","My son loves football.","Con trai tôi thích bóng đá."],
+["Daughter","Con gái","My daughter is at school.","Con gái tôi đang ở trường."],
+["Parents","Cha mẹ","My parents live in Vietnam.","Cha mẹ tôi sống ở Việt Nam."],
+["Grandmother/Grandfather","Bà/Ông","My grandmother is very healthy.","Bà tôi rất khỏe mạnh."],
+["Sibling","Anh chị em","I have two siblings.","Tôi có hai anh chị em."],
+["Relative","Người thân","We have some relatives in Melbourne.","Chúng tôi có người thân ở Melbourne."],
+["This is my family","Đây là gia đình tôi","This is my family, we just arrived.","Đây là gia đình tôi, chúng tôi vừa mới đến."],
+["Nephew/Niece","Cháu trai/Cháu gái","My niece is studying nursing.","Cháu gái tôi đang học điều dưỡng."]
+]},
+{n:26,en:"Emotions & Wellbeing",vi:"Cảm xúc & sức khỏe tinh thần",icon:"💛",words:[
+["Happy","Vui/Hạnh phúc","I feel happy today.","Hôm nay tôi cảm thấy vui."],
+["Sad","Buồn","Sometimes I feel a bit sad.","Đôi khi tôi cảm thấy hơi buồn."],
+["Worried","Lo lắng","I'm worried about my English.","Tôi lo lắng về tiếng Anh của mình."],
+["Homesick","Nhớ nhà","I feel homesick sometimes.","Đôi khi tôi cảm thấy nhớ nhà."],
+["Stressed","Căng thẳng","Work has been stressful lately.","Dạo này công việc khá căng thẳng."],
+["Lonely","Cô đơn","Moving to a new country can feel lonely.","Chuyển đến một đất nước mới có thể khiến ta cảm thấy cô đơn."],
+["Confident","Tự tin","I feel more confident every day.","Mỗi ngày tôi cảm thấy tự tin hơn."],
+["I feel a bit homesick","Tôi cảm thấy hơi nhớ nhà","I feel a bit homesick today.","Hôm nay tôi cảm thấy hơi nhớ nhà."],
+["It's okay to ask for help","Xin giúp đỡ là điều bình thường","Remember, it's okay to ask for help.","Hãy nhớ, xin giúp đỡ là điều hoàn toàn bình thường."],
+["Counsellor","Chuyên viên tư vấn tâm lý","You can talk to a counsellor.","Bạn có thể nói chuyện với chuyên viên tư vấn tâm lý."]
+]},
+{n:27,en:"Describing Symptoms",vi:"Triệu chứng bệnh",icon:"🤒",words:[
+["Fever","Sốt","I have a fever.","Tôi bị sốt."],
+["Cough","Ho","I've had a cough for three days.","Tôi bị ho đã ba ngày rồi."],
+["Sore throat","Đau họng","I have a sore throat.","Tôi bị đau họng."],
+["Stomach ache","Đau bụng","I have a stomach ache.","Tôi bị đau bụng."],
+["Dizzy","Chóng mặt","I feel dizzy this morning.","Sáng nay tôi cảm thấy chóng mặt."],
+["Nausea","Buồn nôn","I have nausea after eating.","Tôi bị buồn nôn sau khi ăn."],
+["Tired/Fatigue","Mệt mỏi","I've been feeling very tired.","Dạo này tôi cảm thấy rất mệt mỏi."],
+["I have a fever","Tôi bị sốt","Doctor, I have a fever and a cough.","Bác sĩ ơi, tôi bị sốt và ho."],
+["It hurts here","Nó đau ở đây","It hurts here, near my stomach.","Nó đau ở đây, gần bụng tôi."],
+["Since yesterday","Từ hôm qua đến giờ","I've felt sick since yesterday.","Tôi cảm thấy khó chịu từ hôm qua đến giờ."]
+]},
+{n:28,en:"Tax & Personal Finance",vi:"Thuế & tài chính",icon:"🧾",words:[
+["Tax File Number (TFN)","Mã số thuế cá nhân","You need a Tax File Number to work.","Bạn cần mã số thuế cá nhân để đi làm."],
+["Tax return","Khai thuế (hoàn thuế)","I need to lodge my tax return.","Tôi cần nộp tờ khai thuế."],
+["Superannuation (Super)","Quỹ hưu trí","Your employer pays into your super.","Chủ lao động đóng tiền vào quỹ hưu trí của bạn."],
+["Income tax","Thuế thu nhập","Income tax is taken from your wage.","Thuế thu nhập được trừ từ lương của bạn."],
+["Bill","Hóa đơn (điện, nước...)","I need to pay the electricity bill.","Tôi cần thanh toán hóa đơn tiền điện."],
+["Budget","Ngân sách chi tiêu","We made a budget for this month.","Chúng tôi đã lập ngân sách cho tháng này."],
+["Save money","Tiết kiệm tiền","We are trying to save money.","Chúng tôi đang cố gắng tiết kiệm tiền."],
+["Due date","Ngày đến hạn","The bill's due date is Friday.","Ngày đến hạn của hóa đơn là thứ Sáu."],
+["I need to pay this bill","Tôi cần thanh toán hóa đơn này","I need to pay this bill today.","Hôm nay tôi cần thanh toán hóa đơn này."],
+["Direct debit","Trừ tiền tự động","I set up a direct debit for rent.","Tôi đã cài trừ tiền tự động cho tiền thuê nhà."]
+]},
+{n:29,en:"Socializing",vi:"Giao lưu bạn bè & tiệc tùng",icon:"🎉",words:[
+["Invite","Mời","I'd like to invite you to dinner.","Tôi muốn mời bạn dùng bữa tối."],
+["Party","Tiệc","We're having a small party on Saturday.","Chúng tôi tổ chức một buổi tiệc nhỏ vào thứ Bảy."],
+["BBQ (Barbecue)","Tiệc nướng ngoài trời","Aussies love a weekend BBQ.","Người Úc rất thích tiệc nướng cuối tuần."],
+["Neighbour","Hàng xóm","My neighbour is very friendly.","Hàng xóm của tôi rất thân thiện."],
+["Friend","Bạn bè","I made a new friend at class.","Tôi có thêm một người bạn mới ở lớp học."],
+["Would you like to come?","Bạn có muốn đến không?","Would you like to come to our BBQ?","Bạn có muốn đến tiệc nướng của chúng tôi không?"],
+["Thank you for having me","Cảm ơn vì đã mời tôi","Thank you for having me today.","Cảm ơn vì đã mời tôi hôm nay."],
+["Let's catch up sometime","Hẹn gặp lại nói chuyện nhé","Let's catch up sometime soon.","Hẹn gặp lại nói chuyện sớm nhé."],
+["Bring a plate","Mang theo một món ăn","It's a bring-a-plate party.","Đây là bữa tiệc mà mỗi người mang theo một món ăn."],
+["Have a good day!","Chúc bạn một ngày tốt lành!","Thanks, have a good day!","Cảm ơn, chúc bạn một ngày tốt lành!"]
+]},
+{n:30,en:"Final Review – Survival Phrases",vi:"Ôn tập tổng hợp",icon:"🏆",words:[
+["Excuse me, can you help me?","Xin lỗi, bạn giúp tôi được không?","Excuse me, can you help me, please?","Xin lỗi, bạn giúp tôi được không?"],
+["I don't understand","Tôi không hiểu","Sorry, I don't understand.","Xin lỗi, tôi không hiểu."],
+["Can you repeat that, please?","Bạn có thể nói lại được không?","Sorry, can you repeat that, please?","Xin lỗi, bạn có thể nói lại được không?"],
+["Can you speak slowly?","Bạn nói chậm lại được không?","Can you speak slowly, please?","Bạn có thể nói chậm lại được không?"],
+["Where is the toilet?","Nhà vệ sinh ở đâu?","Excuse me, where is the toilet?","Xin lỗi, nhà vệ sinh ở đâu?"],
+["How much is this?","Cái này bao nhiêu tiền?","Excuse me, how much is this?","Xin lỗi, cái này bao nhiêu tiền?"],
+["I need help","Tôi cần giúp đỡ","Excuse me, I need help.","Xin lỗi, tôi cần giúp đỡ."],
+["Thank you very much","Cảm ơn bạn rất nhiều","Thank you very much for your help.","Cảm ơn bạn rất nhiều vì đã giúp đỡ."],
+["I'm learning English","Tôi đang học tiếng Anh","I'm learning English, thank you for your patience.","Tôi đang học tiếng Anh, cảm ơn bạn đã kiên nhẫn."],
+["I did it!","Tôi đã làm được!","I finished the 30-day journey, I did it!","Tôi đã hoàn thành hành trình 30 ngày, tôi đã làm được!"]
+]}
+];
+
+const STAGES = [
+  {title:"Những bước chân đầu tiên", sub:"Chào hỏi & di chuyển", range:[1,5]},
+  {title:"Cuộc sống hằng ngày", sub:"Chợ búa, ăn uống, tiền bạc, thời gian", range:[6,10]},
+  {title:"Ổn định nơi ở", sub:"Ngân hàng, bưu điện, nhà cửa", range:[11,15]},
+  {title:"Chăm sóc sức khỏe & con cái", sub:"Bác sĩ, thuốc, trường học, phúc lợi", range:[16,19]},
+  {title:"Công việc mới", sub:"Tìm việc, phỏng vấn, nơi làm việc, khẩn cấp", range:[20,23]},
+  {title:"Hòa nhập cuộc sống Úc", sub:"Mua sắm, gia đình, cảm xúc, tài chính, bạn bè", range:[24,30]}
+];
+
+/* =========================================================
+   STATE & PERSISTENCE
+   ========================================================= */
+let state = {
+  screen:'home', // home | map | day
+  currentDay:1,
+  tab:'flash', // flash | quiz
+  progress:{}, // {1:{done:true, best:8}}
+  quiz:null
+};
+
+async function loadProgress(){
+  try{
+    const r = await window.storage.get('maile-progress', false);
+    if(r && r.value) state.progress = JSON.parse(r.value);
+  }catch(e){ state.progress = {}; }
+  render();
+}
+async function saveProgress(){
+  try{ await window.storage.set('maile-progress', JSON.stringify(state.progress), false); }catch(e){}
+}
+
+function completedCount(){ return Object.values(state.progress).filter(p=>p.done).length; }
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+const app = document.getElementById('app');
+
+function render(){
+  if(state.screen==='home') renderHome();
+  else if(state.screen==='map') renderMap();
+  else if(state.screen==='day') renderDay();
+}
+
+function renderHome(){
+  const done = completedCount();
+  app.innerHTML = `
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🦘</div>
+        <div class="brand-text"><b>Hành Trình Nước Úc</b>Học tiếng Anh cùng Maile</div>
+      </div>
+      <div class="progress-pill">🌿 ${done}/30 ngày</div>
+    </div>
+
+    <div class="hero">
+      <div class="mascot">🐨</div>
+      <div class="eyebrow">Chào mừng đến nước Úc</div>
+      <h1>Chào Mẹ Maile!<br>Chúc mẹ một buổi học thật vui vẻ 🌸</h1>
+      <p>Mỗi ngày một chút, mẹ sẽ tự tin nói chuyện tại siêu thị, bác sĩ, ngân hàng và nhiều nơi khác. Có tiếng Việt đi kèm mọi lúc, mẹ không cần lo lắng gì cả.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" onclick="goMap()">Bắt đầu hành trình 30 ngày →</button>
+        <button class="btn btn-ghost" onclick="goDay(nextDay())">Học tiếp ngày ${nextDay()}</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-num">${done}/30</div><div class="stat-label">Ngày đã hoàn thành</div></div>
+        <div class="stat-card"><div class="stat-num">${done*10}</div><div class="stat-label">Từ vựng đã học</div></div>
+        <div class="stat-card"><div class="stat-num">${Object.values(state.progress).reduce((a,p)=>a+(p.best||0),0)}</div><div class="stat-label">Điểm trò chơi tích lũy</div></div>
+      </div>
+    </div>
+
+    <div class="section-title"><h2>Hành trình của mẹ</h2><span>6 chặng · 30 ngày</span></div>
+    ${STAGES.map((s,i)=>renderStagePreview(s,i)).join('')}
+
+    <div class="footnote">Mỗi ngày học ~10 từ vựng đời thường tại Úc, kèm trò chơi để nhớ lâu hơn.<br>Nhấn vào một ngày bất kỳ để bắt đầu học 🌿</div>
+  `;
+}
+
+function renderStagePreview(stage, idx){
+  const [a,b] = stage.range;
+  const nodes = DAYS.filter(d=>d.n>=a && d.n<=b);
+  return `
+    <div class="stage">
+      <div class="stage-head">
+        <div class="stage-num mono">CHẶNG ${idx+1}</div>
+        <div class="stage-title">${stage.title}<small>${stage.sub}</small></div>
+      </div>
+      <div class="trail"><div class="trail-row">
+        ${nodes.map(d=>renderDayNode(d)).join('')}
+      </div></div>
+    </div>
+  `;
+}
+
+function renderDayNode(d){
+  const p = state.progress[d.n];
+  const done = p && p.done;
+  return `
+    <div class="day-node ${done?'done':''}" onclick="goDay(${d.n})">
+      <div class="circ">${done?'✓':d.n}</div>
+      <div class="dtitle">${d.icon} ${d.vi}</div>
+      ${done ? `<div class="dscore">${p.best}/10 điểm</div>` : ''}
+    </div>
+  `;
+}
+
+function renderMap(){
+  const done = completedCount();
+  app.innerHTML = `
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🦘</div>
+        <div class="brand-text"><b>Hành Trình Nước Úc</b>Học tiếng Anh cùng Maile</div>
+      </div>
+      <div class="progress-pill">🌿 ${done}/30 ngày</div>
+    </div>
+    <button class="backbtn" onclick="goHome()">← Về trang chủ</button>
+    <div class="section-title"><h2>Bản đồ hành trình 30 ngày</h2><span>Chạm vào từng ngày để học</span></div>
+    ${STAGES.map((s,i)=>renderStagePreview(s,i)).join('')}
+  `;
+}
+
+function nextDay(){
+  for(let i=1;i<=30;i++){ if(!(state.progress[i]&&state.progress[i].done)) return i; }
+  return 30;
+}
+
+function renderDay(){
+  const d = DAYS[state.currentDay-1];
+  const p = state.progress[d.n];
+  app.innerHTML = `
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-badge">${d.icon}</div>
+        <div class="brand-text"><b>Ngày ${d.n} / 30</b>${d.vi}</div>
+      </div>
+      <div class="progress-pill">🌿 ${completedCount()}/30 ngày</div>
+    </div>
+    <button class="backbtn" onclick="goMap()">← Quay lại bản đồ</button>
+
+    <div class="day-header">
+      <div class="k">Ngày ${d.n} · ${d.en}</div>
+      <h2>${d.icon} ${d.vi}</h2>
+      <div class="sub">10 từ vựng hôm nay — bấm vào thẻ để xem câu ví dụ, bấm 🔊 để nghe phát âm.${p&&p.done?` Điểm cao nhất: <b style="color:var(--green)">${p.best}/10</b>`:''}</div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab ${state.tab==='flash'?'active':''}" onclick="setTab('flash')">📇 Từ vựng</div>
+      <div class="tab ${state.tab==='quiz'?'active':''}" onclick="setTab('quiz')">🎮 Trò chơi</div>
+    </div>
+
+    <div id="tabcontent"></div>
+  `;
+  if(state.tab==='flash') renderFlash(d); else startQuiz(d);
+}
+
+function setTab(t){ state.tab=t; renderDay(); }
+
+function renderFlash(d){
+  const c = document.getElementById('tabcontent');
+  c.innerHTML = `<div class="cardgrid">
+    ${d.words.map((w,i)=>`
+      <div class="flash" id="flash${i}" onclick="flipCard(${i})">
+        <div class="num mono">${String(i+1).padStart(2,'0')}</div>
+        <div class="en">${w[0]}</div>
+        <div class="vn">${w[1]}</div>
+        <div class="ex">🗣️ ${w[2]}<br>🇻🇳 ${w[3]}</div>
+        <div class="hint">Chạm để xem ví dụ</div>
+        <button class="speak" onclick="event.stopPropagation();speak('${w[0].replace(/'/g,"\\'")}')">🔊</button>
+      </div>
+    `).join('')}
+  </div>`;
+}
+function flipCard(i){ document.getElementById('flash'+i).classList.toggle('flipped'); }
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang='en-AU'; u.rate=0.9;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+/* ---------- Quiz game ---------- */
+function shuffle(arr){ return arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]); }
+
+function startQuiz(d){
+  const order = shuffle(d.words.map((w,i)=>i));
+  state.quiz = { day:d, order, idx:0, score:0, answered:false };
+  renderQuizQ();
+}
+
+function renderQuizQ(){
+  const c = document.getElementById('tabcontent');
+  const q = state.quiz;
+  if(q.idx >= q.order.length){ renderQuizResult(); return; }
+  const d = q.day;
+  const wIdx = q.order[q.idx];
+  const correct = d.words[wIdx];
+  const others = shuffle(d.words.filter((_,i)=>i!==wIdx)).slice(0,3).map(w=>w[0]);
+  const opts = shuffle([correct[0], ...others]);
+  c.innerHTML = `
+    <div class="quiz-box">
+      <div class="quiz-progress">CÂU ${q.idx+1} / ${q.order.length} · ĐIỂM: ${q.score}</div>
+      <div class="quiz-q">${correct[1]}</div>
+      <div class="quiz-sub">Từ tiếng Anh nào có nghĩa là trên?</div>
+      <div class="quiz-opts">
+        ${opts.map(o=>`<div class="qopt" onclick="answerQuiz(this,'${o.replace(/'/g,"\\'")}','${correct[0].replace(/'/g,"\\'")}')">${o}</div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function answerQuiz(el, chosen, correct){
+  if(state.quiz.answered) return;
+  state.quiz.answered = true;
+  const opts = el.parentElement.children;
+  for(const o of opts){
+    if(o.textContent===correct) o.classList.add('correct');
+    else if(o===el) o.classList.add('wrong');
+  }
+  if(chosen===correct) state.quiz.score++;
+  speak(correct);
+  setTimeout(()=>{
+    state.quiz.idx++;
+    state.quiz.answered = false;
+    renderQuizQ();
+  }, 900);
+}
+
+async function renderQuizResult(){
+  const q = state.quiz;
+  const d = q.day;
+  const prev = state.progress[d.n] || {done:false, best:0};
+  const best = Math.max(prev.best||0, q.score);
+  state.progress[d.n] = { done:true, best };
+  await saveProgress();
+  const c = document.getElementById('tabcontent');
+  const passed = q.score >= 7;
+  c.innerHTML = `
+    <div class="quiz-box quiz-result">
+      <div style="font-size:40px;">${passed?'🎉':'🌱'}</div>
+      <div class="big">${q.score} / ${q.order.length}</div>
+      <p style="color:var(--ink-soft); font-size:14px;">${passed? 'Tuyệt vời! Mẹ nhớ rất tốt hôm nay.' : 'Không sao cả, mẹ có thể ôn lại từ vựng và chơi lại nhé.'}</p>
+      <div class="cta-row" style="justify-content:center; margin-top:14px;">
+        <button class="btn btn-primary" onclick="startQuiz(DAYS[${d.n-1}]); document.getElementById('tabcontent') && renderQuizQ();">🔄 Chơi lại</button>
+        <button class="btn btn-ghost" style="color:var(--green); border-color:var(--green);" onclick="goDay(${Math.min(d.n+1,30)})">Ngày tiếp theo →</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- Navigation ---------- */
+function goHome(){ state.screen='home'; render(); }
+function goMap(){ state.screen='map'; render(); }
+function goDay(n){ state.currentDay=n; state.tab='flash'; state.screen='day'; render(); }
+
+loadProgress();
+</script>
+</body>
+</html>
